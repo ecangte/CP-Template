@@ -14,22 +14,22 @@ std::string MSG_ARRAY[] = {
 };
 std::string MSG = MSG_ARRAY[1];
 
-template <typename... Args> void p_(const Args&... args) {
+template <typename... Args> void p(const Args&... args) {
     std::cerr << MSG;
     ((std::cerr << args << ' '), ...);
 }
 
-template <typename... Args> void pl_(const Args&... args) {
+template <typename... Args> void pl(const Args&... args) {
     std::cerr << MSG;
     ((std::cerr << args << ' '), ...) << '\n';
 }
 
-template <typename T, typename U> void pl_(const std::pair<T, U> t) {
+template <typename T, typename U> void pl(const std::pair<T, U> t) {
     std::cerr << MSG;
     std::cerr << "{"<< t.first << ", " << t.second << "}\n";
 }
 
-template <typename T> void pl_(const std::vector<T>& t) {
+template <typename T> void pl(const std::vector<T>& t) {
     std::cerr << MSG;
     for (const auto& x : t) {
         std::cerr << t << ' ';
@@ -37,7 +37,7 @@ template <typename T> void pl_(const std::vector<T>& t) {
     std::cerr << '\n';
 }
 
-template <typename T, typename U> void pl_(const std::map<T, U>& t) {
+template <typename T, typename U> void pl(const std::map<T, U>& t) {
     std::cerr << MSG;
     for (const auto& [first, second] : t) {
         std::cerr << '{' << first << ", " << second << "} ";
