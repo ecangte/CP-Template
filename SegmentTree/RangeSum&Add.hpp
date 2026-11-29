@@ -40,8 +40,8 @@ public:
     }
 
 private:
-    vector<T> v, seg, lazy;
     int n;
+    vector<T> v, seg, lazy;
 
     inline int left(int x) {
         return 2 * x;
