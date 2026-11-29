@@ -22,7 +22,7 @@ public:
 
     T query(int ql, int qr, int node = 1, int lf = 1, int rt = -1) {
         if (rt == -1) rt = n;
-        if (lf > qr || rt < ql) return 0LL;
+        if (lf > qr || rt < ql) return (T)0;
         if (lf >= ql && rt <= qr) return seg[node];
         int m = (lf + rt) / 2;
         return query(ql, qr, left(node), lf, m) + query(ql, qr, right(node), m + 1, rt);
