@@ -1,7 +1,7 @@
 // Segment Tree with Lazy Propagation (Range Add & Range Sum)
 
-#ifndef SEGMENT_TREE_LAZY_QUERY_SUM_HPP
-#define SEGMENT_TREE_LAZY_QUERY_SUM_HPP
+#ifndef SEGMENT_TREE_RANGE_SUM_ADD_HPP
+#define SEGMENT_TREE_RANGE_SUM_ADD_HPP
 
 #include <vector>
 
@@ -10,7 +10,7 @@ namespace ecangte {
 template <typename T> 
 class LazySegmentTree {
 public:
-    LazySegmentTree(int n, const vector<T>& v) : n(n), v(v) {
+    LazySegmentTree(int n, const std::vector<T>& v) : n(n), v(v) {
         seg.resize(4 * n + 5, 0);
         lazy.resize(4 * n + 5, 0);
         init(1, 1, n);
@@ -41,7 +41,7 @@ public:
 
 private:
     int n;
-    vector<T> v, seg, lazy;
+    std::vector<T> v, seg, lazy;
 
     inline int left(int x) {
         return 2 * x;
@@ -83,4 +83,4 @@ private:
 template <typename T> 
 using SegTree = ecangte::LazySegmentTree<T>;
 
-#endif // SEGMENT_TREE_LAZY_QUERY_SUM_HPP
+#endif // SEGMENT_TREE_RANGE_SUM_ADD_HPP

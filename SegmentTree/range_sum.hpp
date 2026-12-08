@@ -3,10 +3,12 @@
 
 #include <vector>
 
+namespace ecangte {
+
 template <typename T> 
 class SegmentTree {
 public:
-    SegmentTree(int n, const vector<T>& v) : n(n), v(v) {
+    SegmentTree(int n, const std::vector<T>& v) : n(n), v(v) {
         seg.resize(4 * n + 5);
         init();
     }
@@ -22,7 +24,7 @@ public:
 
     T query(int ql, int qr, int node = 1, int lf = 1, int rt = -1) {
         if (rt == -1) rt = n;
-        if (lf > qr || rt < ql) return 0LL;
+        if (lf > qr || rt < ql) return (T)0;
         if (lf >= ql && rt <= qr) return seg[node];
         int m = (lf + rt) / 2;
         return query(ql, qr, left(node), lf, m) + query(ql, qr, right(node), m + 1, rt);
@@ -41,7 +43,7 @@ public:
 
 private:
     int n;
-    vector<T> v, seg;
+    std::vector<T> v, seg;
 
     inline int left(int node) {
         return 2 * node;
@@ -50,5 +52,10 @@ private:
         return 2 * node + 1;
     }
 };
+
+} // namespace ecangte
+
+template <typename T> 
+using SegTree = ecangte::SegmentTree<T>;
 
 #endif // SEGMENT_TREE_QUERY_SUM_HPP
